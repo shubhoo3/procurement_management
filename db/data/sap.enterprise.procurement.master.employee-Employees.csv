@@ -1,0 +1,3 @@
+ID,employeeId,firstName,lastName,email,phone,department_ID,role_ID,manager_ID
+330386ab-d055-46bb-9df2-47da702f2001,EMP001,Alice,Smith,alice.smith@enterprise.com,+15550101,9f18b330-80de-4347-bfb7-d615e44a4001,4a7b0561-12c4-4f05-8869-7ee429dcd002,330386ab-d055-46bb-9df2-47da702f2002
+330386ab-d055-46bb-9df2-47da702f2002,EMP002,Bob,Jones,bob.jones@enterprise.com,+15550102,9f18b330-80de-4347-bfb7-d615e44a4001,4a7b0561-12c4-4f05-8869-7ee429dcd002,

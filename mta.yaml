@@ -1,0 +1,90 @@
+_schema-version: "3.2"
+ID: procurement-management
+version: 1.0.0
+modules:
+  # --------------------- BACKEND NODE.JS SERVICE ---------------------
+  - name: procurement-management-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: procurement-management-auth
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+
+  # ------------------ DYNAMIC DESTINATION GENERATOR ------------------
+  - name: procurement-management-dest-content
+    type: com.sap.application.content
+    requires:
+      - name: procurement-management-destination-service
+        parameters:
+          content-target: true
+      - name: srv-api
+      - name: procurement-management-auth
+    parameters:
+      content:
+        subaccount:
+          destinations:
+            - Name: procurement-backend-dest
+              Description: Connectivity to CAP Node.js Backend API
+              URL: ~{srv-api/srv-url}
+              Type: HTTP
+              ProxyType: Internet
+              Authentication: ForwardAuthToken
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+  # ------------------ HTML5 APPLICATION DEPLOYER ------------------
+  - name: procurement-management-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: procurement-management-html5-service
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - procurementrequests.zip
+          name: procurementrequests
+          target-path: .
+
+  # ------------------- HTML5 UI FRONTEND APPLICATION -------------------
+  - name: procurementrequests
+    type: html5
+    path: app/procurement-requests
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build:cf
+      supported-platforms: []
+
+resources:
+  # ----------------------- UAA SECURITY SERVICE -----------------------
+  - name: procurement-management-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: procurement-management-${space}
+        tenant-mode: dedicated # ◄ Fixed from 'shared' to match your subaccount status
+
+  # ----------------------- DESTINATION SERVICE -----------------------
+  - name: procurement-management-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  # -------------------- HTML5 APPLICATION HOST --------------------
+  - name: procurement-management-html5-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host

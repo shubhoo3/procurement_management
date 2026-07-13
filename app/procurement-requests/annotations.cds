@@ -1,0 +1,1 @@
+using sap.enterprise.procurement.srv.ProcurementService as service from '../../srv/procurement-service';

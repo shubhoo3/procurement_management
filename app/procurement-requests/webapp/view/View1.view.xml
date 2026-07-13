@@ -1,0 +1,50 @@
+<mvc:View controllerName="procurementrequests.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar">
+    <f:DynamicPage id="dynamicPageList">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Purchase Requests Dashboard" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <fb:FilterBar id="filterbar" persistencyKey="searchFilter" search=".onSearch" useToolbar="false">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem name="PRNum" label="PR Number" groupName="Main" visibleInFilterBar="true">
+                            <fb:control>
+                                <SearchField id="searchPRNumber" placeholder="Search by number..." />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <Table id="tablePR" items="{path: '/PurchaseRequests', parameters: {$expand: 'department,requestedBy'}}" 
+                   growing="true" growingThreshold="10" mode="None">
+                <columns>
+                    <Column><Text text="PR Number" /></Column>
+                    <Column><Text text="Title Description" /></Column>
+                    <Column><Text text="Department" /></Column>
+                    <Column><Text text="Requested By" /></Column>
+                    <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Total Value" /></Column>
+                    <Column hAlign="End"><Text text="Status" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press=".onItemPress">
+                        <cells>
+                            <ObjectIdentifier title="{prNumber}" />
+                            <Text text="{title}" />
+                            <Text text="{department/name}" />
+                            <Text text="{requestedBy/lastName}, {requestedBy/firstName}" />
+                            <ObjectNumber number="{netAmount}" unit="EUR" state="Success" />
+                            <ObjectStatus text="{lifecycleStatus}" state="{= ${lifecycleStatus} === 'APPROVED' ? 'Success' : (${lifecycleStatus} === 'REJECTED' ? 'Error' : 'Warning')}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

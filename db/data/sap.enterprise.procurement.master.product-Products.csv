@@ -1,0 +1,3 @@
+ID,productSku,name,description,basePrice,isServices,isActive
+c7c703e2-892a-43b6-bf25-0740d04c0001,PROD-LAPTOP-01,Enterprise ThinkPad M1,Developer workstation laptop,1200.00,false,true
+c7c703e2-892a-43b6-bf25-0740d04c0002,PROD-DESK-09,Ergonomic Standing Desk,Motorized adjustable office desk,450.00,false,true

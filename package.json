@@ -1,0 +1,61 @@
+{
+  "name": "procurement-management",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@cap-js/hana": "^3.0.1",
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.1",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "cds-plugin-ui5": "^0.17.0",
+    "jest": "^30.4.2",
+    "mbt": "^1.2.49",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "watch-procurement-requests": "cds watch --open procurementrequests/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy procurement-management --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sql"
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "id": "alice@enterprise.com",
+            "roles": [
+              "Employee"
+            ],
+            "attr": {
+              "department": "IT"
+            }
+          },
+          "bob": {
+            "id": "bob@enterprise.com",
+            "roles": [
+              "ProcurementManager"
+            ],
+            "attr": {
+              "department": "Procurement"
+            }
+          }
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ]
+}

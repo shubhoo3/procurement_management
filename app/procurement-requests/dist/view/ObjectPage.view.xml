@@ -1,0 +1,110 @@
+<mvc:View
+    controllerName="procurementrequests.controller.ObjectPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form">
+
+    <f:DynamicPage id="dynamicPageObject">
+
+        <f:title>
+            <f:DynamicPageTitle>
+
+                <f:heading>
+                    <Title text="Purchase Request Details" />
+                </f:heading>
+
+                <f:actions>
+                    <Button
+                        text="Approve Request"
+                        type="Accept"
+                        press=".onApprovePress" />
+
+                    <Button
+                        text="Reject Request"
+                        type="Reject"
+                        press=".onRejectPress" />
+
+                    <Button
+                        text="Back to Dashboard"
+                        type="Transparent"
+                        press=".onNavBack" />
+                </f:actions>
+
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <form:SimpleForm
+                    editable="false"
+                    layout="ResponsiveGridLayout">
+
+                    <Label text="Document Reference" />
+                    <Text text="{prNumber}" />
+
+                    <Label text="Description" />
+                    <Text text="{title}" />
+
+                    <Label text="Lifecycle Processing Status" />
+                    <ObjectStatus
+                        text="{lifecycleStatus}"
+                        state="Warning" />
+
+                </form:SimpleForm>
+
+                <Table
+                    id="tableItems"
+                    items="{items}"
+                    class="sapUiLargeMarginTop">
+
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title
+                                text="Component Items Breakout"
+                                level="H2" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+
+                    <columns>
+                        <Column>
+                            <Text text="Item No" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Quantity" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Unit Cost" />
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="Subtotal" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{itemNumber}" />
+                                <Text text="{quantity}" />
+                                <Text text="{unitPrice}" />
+                                <ObjectNumber
+                                    number="{netAmount}"
+                                    unit="EUR" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </f:content>
+
+    </f:DynamicPage>
+
+</mvc:View>

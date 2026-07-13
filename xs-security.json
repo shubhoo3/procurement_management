@@ -1,0 +1,31 @@
+{
+  "xsappname": "procurement-management",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Employee",
+      "description": "Standard Employee - Can view/create own requests"
+    },
+    {
+      "name": "$XSAPPNAME.ProcurementManager",
+      "description": "Procurement Manager - Full wildcard administrative access"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "EmployeeTemplate",
+      "description": "Execute basic employee catalog entries",
+      "scope-references": [
+        "$XSAPPNAME.Employee"
+      ]
+    },
+    {
+      "name": "ProcurementManagerTemplate",
+      "description": "Execute critical management approval workflows",
+      "scope-references": [
+        "$XSAPPNAME.ProcurementManager"
+      ]
+    }
+  ]
+}
